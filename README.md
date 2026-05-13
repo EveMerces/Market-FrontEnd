@@ -1,131 +1,164 @@
-# MiniMkt - Sistema de Gestão de Estoque
+# Market FrontEnd
 
-## Descrição
-MiniMkt é um sistema completo de gestão de estoque para mini mercados, desenvolvido com React no front-end e Node.js no back-end. Permite o cadastro de produtos, controle de vendas, monitoramento de estoque e dashboard com indicadores em tempo real.
+Interface web do sistema de gerenciamento de supermercado desenvolvida em React + Vite.
+
+O projeto consome a API do backend em Flask para autenticação, gerenciamento de produtos, vendas, dashboard e administração do sistema.
+
+---
+
+## Tecnologias utilizadas
+
+| Tecnologia        | Uso                         |
+| ----------------- | --------------------------- |
+| React             | Construção da interface     |
+| Vite              | Ambiente de desenvolvimento |
+| JavaScript        | Lógica da aplicação         |
+| CSS               | Estilização                 |
+| Axios / Fetch API | Consumo da API              |
+| Node.js           | Ambiente de execução        |
+| npm               | Gerenciador de pacotes      |
+
+---
 
 ## Funcionalidades
 
-### Autenticação e Cadastro
-- Cadastro de mini mercado com CNPJ, e-mail, celular e senha
-- Ativação via código enviado por WhatsApp
-- Login seguro com token JWT
-- Logout e proteção de rotas
+* Login de usuários
+* Cadastro de mercados
+* Ativação de conta
+* Dashboard administrativo
+* Cadastro de produtos
+* Controle de estoque
+* Registro de vendas
+* Integração com API Flask
+* Comunicação via JWT
 
-### Gestão de Produtos
-- Listagem de produtos com paginação e busca
-- Cadastro e edição de produtos (nome, preço, quantidade, imagem, status)
-- Inativação de produtos
-- Estatísticas: total de produtos, ativos, estoque baixo
+---
 
-### Registro de Vendas
-- Seleção de produto ativo em estoque
-- Ajuste de quantidade
-- Confirmação de venda com atualização automática do estoque
+## Estrutura do projeto
 
-### Dashboard
-- Indicadores principais: valor total vendido, unidades em estoque, produtos com estoque baixo, sem estoque
-- Top 5 produtos mais vendidos
-- Últimas vendas registradas
-- Monitoramento de estoque crítico (itens com menos de 15 unidades)
-
-## Tecnologias Utilizadas
-
-### Front-end
-- **React** com Vite
-- **React Router** para navegação
-- **Context API** para gerenciamento de estado de autenticação
-- **CSS** customizado com tema Windows XP-like
-- Componentes reutilizáveis (WinWindow, etc.)
-
-### Back-end (assumido)
-- Node.js com Express
-- Banco de dados (provavelmente PostgreSQL ou similar)
-- Autenticação JWT
-- API RESTful
-
-## Como Rodar o Projeto
-
-### Pré-requisitos
-- Node.js (versão 16 ou superior)
-- npm ou yarn
-
-### Instalação
-1. Clone o repositório:
-   ```bash
-   git clone <url-do-repositorio>
-   cd dash-fullstack-ft
-   ```
-
-2. Instale as dependências:
-   ```bash
-   npm install
-   ```
-
-3. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-4. Abra o navegador em `http://localhost:3000`
-
-### Build para Produção
 ```bash
-npm run build
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── routes/
+│   └── App.jsx
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
-## Estrutura do Projeto
+---
 
-```
-src/
-├── components/
-│   ├── PrivateRoute.jsx    # Proteção de rotas autenticadas
-│   └── WinWindow.jsx       # Componente de janela estilo Windows
-├── contexts/
-│   └── AuthContext.jsx     # Contexto de autenticação
-├── layouts/
-│   └── AppLayout.jsx       # Layout principal com sidebar
-├── pages/
-│   ├── DashboardPage.jsx   # Dashboard com indicadores
-│   ├── LoginPage.jsx       # Tela de login
-│   ├── ProductsPage.jsx    # Listagem de produtos
-│   ├── ProductFormPage.jsx # Formulário de produto
-│   ├── RegisterPage.jsx    # Cadastro de mercado
-│   └── SalePage.jsx        # Registro de venda
-├── services/
-│   └── api.js              # Chamadas para a API back-end
-├── styles/
-│   └── global.css          # Estilos globais
-├── App.jsx                 # Rotas principais
-└── main.jsx                # Ponto de entrada
+## Pré-requisitos
+
+Antes de começar, é necessário ter instalado na máquina:
+
+* Node.js
+* npm
+* Git
+
+Download do Node.js:
+
+[https://nodejs.org/](https://nodejs.org/)
+
+---
+
+## Como rodar o projeto
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/EveMerces/Market-FrontEnd.git
 ```
 
-## Rotas da Aplicação
+Entre na pasta do projeto:
 
-- `/login` - Login
-- `/cadastro` - Cadastro de mercado
-- `/dashboard` - Dashboard (protegida)
-- `/produtos` - Listagem de produtos (protegida)
-- `/produtos/novo` - Novo produto (protegida)
-- `/produtos/:id/editar` - Editar produto (protegida)
-- `/vendas/nova` - Registrar venda (protegida)
+```bash
+cd Market-FrontEnd
+```
 
-## API Endpoints Utilizados
+Instale as dependências:
 
-- `POST /api/sellers` - Criar vendedor
-- `POST /api/sellers/activate` - Ativar conta
-- `POST /api/auth/login` - Login
-- `GET /api/products` - Listar produtos
-- `POST /api/products` - Criar produto
-- `PUT /api/products/:id` - Atualizar produto
-- `DELETE /api/products/:id` - Inativar produto
-- `POST /api/sales` - Registrar venda
-- `GET /api/sales` - Listar vendas
+```bash
+npm install
+```
 
-## Estilo Visual
-O front-end adota um tema inspirado no Windows XP, com janelas, botões e cores nostálgicas, proporcionando uma interface amigável e intuitiva.
+Execute o projeto:
 
-## Contribuição
-Para contribuir, faça um fork do projeto, crie uma branch para sua feature e envie um pull request.
+```bash
+npm run dev
+```
 
-## Licença
-Este projeto é licenciado sob a MIT License.
+O frontend será iniciado localmente, normalmente em:
+
+```bash
+http://localhost:3000
+```
+
+---
+
+## Backend da aplicação
+
+O frontend depende da API do backend em Flask.
+
+Certifique-se de que o backend esteja rodando em:
+
+```bash
+http://127.0.0.1:5000
+```
+
+Repositório do backend:
+
+[https://github.com/EveMerces/Market-BackEnd.git](https://github.com/EveMerces/Market-BackEnd.git)
+
+---
+
+## Comunicação com API
+
+A aplicação consome endpoints REST para:
+
+* autenticação
+* produtos
+* vendas
+* dashboard
+* gerenciamento administrativo
+
+As requisições utilizam JWT para autenticação.
+
+---
+
+## Executando frontend + backend
+
+Abra dois terminais:
+
+### Terminal 1 — Backend
+
+```bash
+git clone https://github.com/EveMerces/Market-BackEnd.git
+cd Market-BackEnd
+python3 -m venv .venv
+.venv\Scripts\activate
+.venv/bin/python -m pip install -r requirements.txt
+python run.py
+```
+
+### Terminal 2 — Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## Objetivo do projeto
+
+Projeto desenvolvido para fins acadêmicos e apresentação de um sistema fullstack de gerenciamento de supermercado.
+
+---
+
+
