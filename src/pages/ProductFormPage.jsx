@@ -98,16 +98,49 @@ export default function ProductFormPage() {
                 <input name="quantidade" type="number" min="0" placeholder="0" value={form.quantidade} onChange={handle} />
               </div>
 
-              <div className="field span-2">
-                <label>Imagem (URL)</label>
-                <div className="img-preview-row">
-                  <div className="img-box">
-                    {imgOk ? <img src={form.img} alt="preview" onError={e=>e.target.style.display='none'} /> : '📦'}
-                  </div>
-                  <input name="img" placeholder="https://..." value={form.img} onChange={handle} style={{ flex:1 }} />
-                </div>
-              </div>
+<div className="field span-2">
+  <label>Imagem do Produto</label>
 
+  <div className="img-preview-row">
+    <div className="img-box">
+      {form.img ? (
+        <img
+          src={form.img}
+          alt="preview"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover'
+          }}
+        />
+      ) : (
+        '📦'
+      )}
+    </div>
+
+    <input
+      type="file"
+      accept="image/*"
+      onChange={e => {
+        const file = e.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onloadend = () => {
+          setForm(prev => ({
+            ...prev,
+            img: reader.result
+          }));
+        };
+
+        reader.readAsDataURL(file);
+      }}
+      style={{ flex: 1 }}
+    />
+  </div>
+</div>
               <div className="field span-2">
                 <label>Descrição (opcional)</label>
                 <textarea name="descricao" placeholder="Digite a descrição do produto..." rows={3} />

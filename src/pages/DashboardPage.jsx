@@ -1,16 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import { listProducts } from '../services/api';
+import { listProducts, listSales } from '../services/api';
 
-const BASE = 'http://localhost:5000/api';
-const token = () => localStorage.getItem('token');
-const authH = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${token()}` });
-
-async function listSales() {
-  const res = await fetch(`${BASE}/sales`, { headers: authH() });
-  const data = await res.json().catch(() => []);
-  if (!res.ok) throw new Error(data.message || 'Erro ao buscar vendas');
-  return data;
-}
 
 const fmt = p => 'R$ ' + Number(p).toFixed(2).replace('.', ',');
 const EMOJI = ['📦','🥛','🍚','🫘','🥕','🧀','🍳','🌽','🥜','🧅'];
@@ -66,8 +56,14 @@ export default function DashboardPage() {
     .sort((a, b) => b.qtd - a.qtd)
     .slice(0, 5);
 
-  // Últimas 5 vendas
-  const ultimasVendas = [...sales].reverse().slice(0, 5);
+const ultimasVendas = [...sales]
+  .sort((a, b) => {
+    const dataA = new Date(a.criadoEm ?? a.created_at ?? 0);
+    const dataB = new Date(b.criadoEm ?? b.created_at ?? 0);
+
+    return dataB - dataA;
+  })
+  .slice(0, 5);
 
   // Produtos com estoque baixo
   const baixoEstoque = products
